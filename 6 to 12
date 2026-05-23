@@ -1,0 +1,244 @@
+6)
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\begin{document}
+\begin{center}
+\section*{\textbf{Side by side Figures Examples}}
+\end{center}
+\begin{figure}[h]
+\centering   
+\begin{subfigure}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth]{nyc.PNG}
+\caption{First Image}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth]{nyc.PNG}
+\caption{Second Image}
+\end{subfigure}
+\caption{Side by Side Images using Subfigure}
+\end{figure}
+\end{document}
+
+
+
+
+Q7: Mathematical Equations LaTeX Code
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+\title{Mathematical Equations}
+\author{}
+\date{}
+\maketitle{}
+\begin{minipage}{0.01\textwidth}
+\begin{align*}
+\
+x &= \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \\
+  &= \frac{-2 \pm \sqrt{(-2)^2 - 4(1)(-8)}}{2(1)} \\
+  &= \frac{-2 \pm \sqrt{4 + 32}}{2} \\
+\
+\end{align*}
+\end{minipage}
+\begin{minipage}{0.99\textwidth}
+\begin{align*}
+\
+ \phi_{\sigma}^{\lambda}A_t &= \sum_{\pi \in C_t} \text{sgn}(\pi)\, \phi_{\sigma}^{\lambda} \phi_{\pi}^{\lambda} \\
+    &= \sum_{\tau \in C_\sigma t} \text{sgn}(\sigma^{-1}\tau)\, \phi_{\sigma}^{\lambda} \phi_{\sigma^{-1}\tau}^{\lambda} \\
+    &= A_\sigma \phi_{\sigma}^{\lambda}\\
+\
+\end{align*}
+\end{minipage}
+\end{document}
+
+
+
+Q8: Theorem, Definition, Lemma, Corollary LaTeX Code
+\documentclass{article}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+\section*{Mathematical Statements}
+\begin{definition}
+A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.
+\end{definition}
+\begin{theorem}
+There are infinitely many prime numbers.
+\end{theorem}
+\begin{proof}
+Assume there are finitely many primes: $p_1, p_2, \dots, p_n$.  
+Consider $N = p_1 p_2 \cdots p_n + 1$.  
+This leads to a contradiction.  
+Hence, infinitely many primes exist.
+\end{proof}
+\begin{lemma}
+If a number is divisible by 2, then it is even.
+\end{lemma}
+\begin{corollary}
+All multiples of 4 are even.
+\end{corollary}
+\end{document}
+
+
+
+9)
+
+
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\begin{document}
+\section{Introduction}
+Artificial Intelligence (AI) has become one of the most important 
+technologies in modern computing \cite{r1}. Machine learning 
+techniques are widely used in data analysis and prediction tasks 
+\cite{r2}. Deep learning models have significantly improved image 
+and speech recognition systems \cite{r3}. The development of neural 
+networks has transformed pattern recognition research \cite{r4}. 
+Many industries now depend on AI-driven automation systems 
+\cite{r5}.
+In addition, AI applications are widely used in healthcare and 
+education \cite{r6}. Big data analytics plays a crucial role in 
+training intelligent systems \cite{r7}. Cloud computing supports 
+large-scale AI deployment \cite{r8}. Cybersecurity systems also use 
+machine learning algorithms for threat detection \cite{r9}. 
+Recent research continues to improve algorithm efficiency and 
+accuracy \cite{r10}.
+\section{References}
+\begin{thebibliography}{99}
+\bibitem{r1} Russell, S. and Norvig, P., Artificial Intelligence: A Modern Approach, 2010.
+\bibitem{r2} Mitchell, T., Machine Learning, 1997.
+\bibitem{r3} Goodfellow, I., Deep Learning, 2016.
+\bibitem{r4} Haykin, S., Neural Networks and Learning Machines, 2009.
+\bibitem{r5} Ng, A., Machine Learning Yearning, 2018.
+\bibitem{r6} Topol, E., Deep Medicine, 2019.
+\bibitem{r7} Mayer-Schönberger, V., Big Data, 2013.
+\bibitem{r8} Buyya, R., Cloud Computing, 2011.
+\bibitem{r9} Stallings, W., Cryptography and Network Security, 2017.
+\bibitem{r10} Murphy, K., Machine Learning: A Probabilistic Perspective, 2012.
+\end{thebibliography}
+\end{document}
+
+
+10)
+
+
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{trees}
+
+\begin{document}
+
+\title{Simple Tree Diagram Using TikZ}
+\author{}
+\date{}
+\maketitle
+
+\begin{center}
+\begin{tikzpicture}[
+level 1/.style={sibling distance=60mm},
+level 2/.style={sibling distance=30mm},
+every node/.style={draw, rectangle, rounded corners, align=center}
+]
+
+\node {University}
+child { node {Engineering}
+    child { node {Computer Science} }
+    child { node {Mechanical} }
+}
+child { node {Management}
+    child { node {MBA} }
+    child { node {BBA} }
+};
+
+\end{tikzpicture}
+\end{center}
+
+\end{document}
+
+
+11)
+
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\begin{document}
+
+\title{Linear Search Algorithm}
+\author{}
+\date{}
+\maketitle
+
+\section{Algorithm Example}
+
+\begin{algorithm}
+\caption{Linear Search}
+\begin{algorithmic}[1]
+
+\REQUIRE Array A of size n, Key element x
+\ENSURE Position of x if found
+
+\STATE Set position $\leftarrow -1$
+
+\FOR{$i = 1$ to $n$}
+    \IF{$A[i] = x$}
+        \STATE position $\leftarrow i$
+        \STATE \textbf{break}
+    \ENDIF
+\ENDFOR
+
+\IF{position $\neq -1$}
+    \STATE Print ``Element found at position'', position
+\ELSE
+    \STATE Print ``Element not found''
+\ENDIF
+
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}
+
+
+12)
+
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+
+\title{Simple Article Example}
+\author{Student Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This is a simple article document created using LaTeX.
+It demonstrates sections, subsections, and basic formatting.
+\end{abstract}
+
+\section{Introduction}
+LaTeX is widely used for preparing academic documents.
+It provides professional formatting for articles and research papers.
+
+\section{Main Content}
+
+\subsection{Advantages of LaTeX}
+LaTeX automatically handles numbering, references,
+and formatting of mathematical equations.
+
+\subsection{Applications}
+LaTeX is used in research papers, reports, books, and theses.
+
+\section{Conclusion}
+This is a simple example of an article format in LaTeX.
+
+\end{document
