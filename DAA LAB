@@ -1,0 +1,898 @@
+1a)NAIVE STRING
+#include <stdio.h>
+#include <string.h>
+
+void naive(char text[], char pattern[]) {
+    int n = strlen(text);
+    int m = strlen(pattern);
+
+    for (int i = 0; i <= n - m; i++) {
+        int j;
+
+        for (j = 0; j < m; j++) {
+            if (text[i + j] != pattern[j])
+                break;
+        }
+
+        if (j == m)
+            printf("Pattern found at index %d\n", i);
+    }
+}
+
+int main() {
+    char text[100], pattern[100];
+
+    printf("Enter the text: ");
+    scanf("%s", text);
+
+    printf("Enter the pattern: ");
+    scanf("%s", pattern);
+
+    naive(text, pattern);
+
+    return 0;
+}
+———————————————————————————
+1b)BINARY SEARCH
+
+ITERATIVE 
+
+#include <stdio.h>
+
+int binarySearch(int a[], int n, int target) {
+    int low = 0, high = n - 1;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if (a[mid] == target)
+            return mid;
+        else if (a[mid] < target)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    return -1;
+}
+
+int main() {
+    int n, target;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int a[n];
+
+    printf("Enter %d integers in sorted order:\n", n);
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter the value to search for: ");
+    scanf("%d", &target);
+
+    int result = binarySearch(a, n, target);
+
+    if (result != -1)
+        printf("Success: Element found at index %d\n", result);
+    else
+        printf("Error: Element not found\n");
+
+    return 0;
+}
+
+
+1b)RECURSIVE
+
+#include <stdio.h>
+
+int binarySearch(int a[], int low, int high, int key)
+{
+    if (low > high)
+        return -1;
+
+    int mid = (low + high) / 2;
+
+    if (a[mid] == key)
+        return mid;
+
+    if (a[mid] > key)
+        return binarySearch(a, low, mid - 1, key);
+
+    return binarySearch(a, mid + 1, high, key);
+}
+
+int main()
+{
+    int a[100], n, key, i, result;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter the elements in sorted order:\n");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    printf("Enter the key element to search: ");
+    scanf("%d", &key);
+
+    result = binarySearch(a, 0, n - 1, key);
+
+    if (result != -1)
+        printf("Element found at position %d\n", result + 1);
+    else
+        printf("Element not found\n");
+
+    return 0;
+}
+
+——————————————————————————————————————-
+2)MERGE SORT
+
+#include <stdio.h>
+
+void merge(int a[], int l, int m, int r) {
+    int i = l, j = m + 1, k = 0;
+    int temp[100];
+
+    while (i <= m && j <= r) {
+        if (a[i] < a[j])
+            temp[k++] = a[i++];
+        else
+            temp[k++] = a[j++];
+    }
+
+    while (i <= m)
+        temp[k++] = a[i++];
+
+    while (j <= r)
+        temp[k++] = a[j++];
+
+    for (i = l, k = 0; i <= r; i++, k++)
+        a[i] = temp[k];
+}
+
+void mergesort(int a[], int l, int r) {
+    if (l < r) {
+        int m = (l + r) / 2;
+
+        mergesort(a, l, m);
+        mergesort(a, m + 1, r);
+        merge(a, l, m, r);
+    }
+}
+
+int main() {
+    int a[100], n;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    mergesort(a, 0, n - 1);
+
+    printf("Sorted array:\n");
+    for (int i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+—————————————————————————————————
+3)QUICK SORT
+
+#include <stdio.h>
+
+int partition(int A[], int low, int high) {
+    int pivot = A[low];
+    int i = low + 1, j = high, temp;
+
+    while (i <= j) {
+        while (i <= high && A[i] <= pivot)
+            i++;
+
+        while (A[j] > pivot)
+            j--;
+
+        if (i < j) {
+            temp = A[i];
+            A[i] = A[j];
+            A[j] = temp;
+        }
+    }
+
+    temp = A[low];
+    A[low] = A[j];
+    A[j] = temp;
+
+    return j;
+}
+
+void quicksort(int A[], int low, int high) {
+    if (low < high) {
+        int p = partition(A, low, high);
+
+        quicksort(A, low, p - 1);
+        quicksort(A, p + 1, high);
+    }
+}
+
+int main() {
+    int A[50], n;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+    for (int i = 0; i < n; i++)
+        scanf("%d", &A[i]);
+
+    quicksort(A, 0, n - 1);
+
+    printf("Sorted array:\n");
+    for (int i = 0; i < n; i++)
+        printf("%d ", A[i]);
+
+    return 0;
+}
+________________________________________________________
+4)DFS
+
+#include <stdio.h>
+
+int A[20][20], visited[20], n;
+
+void DFS(int v) {
+    visited[v] = 1;
+
+    for (int i = 0; i < n; i++) {
+        if (A[v][i] == 1 && visited[i] == 0)
+            DFS(i);
+    }
+}
+
+int main() {
+    int i, j;
+
+    printf("Enter the number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter the adjacency matrix:\n");
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", &A[i][j]);
+        }
+    }
+
+    for (i = 0; i < n; i++)
+        visited[i] = 0;
+
+    DFS(0);
+
+    for (i = 0; i < n; i++) {
+        if (visited[i] == 0) {
+            printf("Graph is Not Connected\n");
+            return 0;
+        }
+    }
+
+    printf("Graph is Connected\n");
+
+    return 0;
+}
+____________________________________________
+4b) BFS
+
+#include <stdio.h>
+
+int g[10][10], visited[10], queue[10];
+int n;
+
+void bfs(int start) {
+    int front = 0, rear = 0;
+
+    queue[rear++] = start;
+    visited[start] = 1;
+
+    while (front < rear) {
+        int v = queue[front++];
+        printf("%d ", v);
+
+        for (int i = 0; i < n; i++) {
+            if (g[v][i] == 1 && visited[i] == 0) {
+                queue[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int start, allReachable = 1;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i < n; i++) {
+        visited[i] = 0;
+        for (int j = 0; j < n; j++)
+            scanf("%d", &g[i][j]);
+    }
+
+    printf("Enter starting node: ");
+    scanf("%d", &start);
+
+    bfs(start);
+
+    for (int i = 0; i < n; i++) {
+        if (visited[i] == 0) {
+            allReachable = 0;
+            break;
+        }
+    }
+
+    if (allReachable)
+        printf("\nGraph is Connected\n");
+    else
+        printf("\nGraph is Not Connected\n");
+
+    return 0;
+}
+__________________________________________________
+5)TOPOLOGICAL SORT
+
+
+#include <stdio.h>
+
+#define MAX 100
+
+int graph[MAX][MAX], visited[MAX];
+int stack[MAX], top = -1;
+int n;
+
+void dfs(int v) {
+    visited[v] = 1;
+
+    for (int i = 0; i < n; i++) {
+        if (graph[v][i] == 1 && !visited[i])
+            dfs(i);
+    }
+
+    stack[++top] = v;
+}
+
+void topologicalSort() {
+    for (int i = 0; i < n; i++) {
+        if (!visited[i])
+            dfs(i);
+    }
+
+    printf("Topological Order:\n");
+    while (top != -1)
+        printf("%d ", stack[top--]);
+}
+
+int main() {
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &graph[i][j]);
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+        visited[i] = 0;
+
+    topologicalSort();
+
+    return 0;
+}
+______________________________________________________
+6)HORSPOOL
+
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 256
+
+void createShiftTable(char pattern[], int m, int shift[]) {
+    for (int i = 0; i < MAX; i++)
+        shift[i] = m;
+
+    for (int i = 0; i < m - 1; i++)
+        shift[(unsigned char)pattern[i]] = m - 1 - i;
+}
+
+int horspool(char text[], char pattern[]) {
+    int n = strlen(text);
+    int m = strlen(pattern);
+    int shift[MAX];
+
+    createShiftTable(pattern, m, shift);
+
+    int i = m - 1;
+
+    while (i < n) {
+        int k = 0;
+
+        while (k < m && pattern[m - 1 - k] == text[i - k])
+            k++;
+
+        if (k == m)
+            return i - m + 1;
+
+        i += shift[(unsigned char)text[i]];
+    }
+
+    return -1;
+}
+
+int main() {
+    char text[100], pattern[100];
+
+    printf("Enter text: ");
+    scanf("%s", text);
+
+    printf("Enter pattern: ");
+    scanf("%s", pattern);
+
+    int pos = horspool(text, pattern);
+
+    if (pos != -1)
+        printf("Pattern found at position %d\n", pos);
+    else
+        printf("Pattern not found\n");
+
+    return 0;
+}
+______________________________________________________
+7)WARSHALLS
+
+
+#include <stdio.h>
+
+#define MAX 10
+
+void warshall(int p[MAX][MAX], int n) {
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                p[i][j] = p[i][j] || (p[i][k] && p[k][j]);
+}
+
+int main() {
+    int a[MAX][MAX], n;
+
+    printf("Enter the number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter the adjacency matrix:\n");
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    warshall(a, n);
+
+    printf("Transitive Closure (Path Matrix):\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            printf("%d ", a[i][j]);
+        printf("\n");
+    }
+
+    return 0;
+}
+__________________________________________________________
+8)FLOYDS
+
+
+#include <stdio.h>
+
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
+
+void floyd(int n, int D[10][10]) {
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                D[i][j] = min(D[i][j], D[i][k] + D[k][j]);
+}
+
+int main() {
+    int n, D[10][10];
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter the cost matrix:\n");
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            scanf("%d", &D[i][j]);
+
+    floyd(n, D);
+
+    printf("Shortest Path Matrix:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            printf("%d\t", D[i][j]);
+        printf("\n");
+    }
+
+    return 0;
+}
+____________________________________________________
+9)KNAPSACK
+
+#include <stdio.h>
+
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+int main() {
+    int n, W;
+
+    printf("Enter the number of objects: ");
+    scanf("%d", &n);
+
+    printf("Enter the knapsack capacity: ");
+    scanf("%d", &W);
+
+    int wt[n + 1], profit[n + 1];
+
+    printf("Enter profit followed by weight:\n");
+    for (int i = 1; i <= n; i++)
+        scanf("%d %d", &profit[i], &wt[i]);
+
+    int M[n + 1][W + 1];
+
+    for (int i = 0; i <= n; i++) {
+        for (int j = 0; j <= W; j++) {
+            if (i == 0 || j == 0)
+                M[i][j] = 0;
+            else if (wt[i] <= j)
+                M[i][j] = max(M[i - 1][j],
+                              profit[i] + M[i - 1][j - wt[i]]);
+            else
+                M[i][j] = M[i - 1][j];
+        }
+    }
+
+    printf("Maximum Profit = %d\n", M[n][W]);
+
+    printf("\nDP Table:\n");
+    for (int i = 0; i <= n; i++) {
+        for (int j = 0; j <= W; j++)
+            printf("%d\t", M[i][j]);
+        printf("\n");
+    }
+
+    return 0;
+}
+______________________________________________
+10a)PRIMs
+
+#include <stdio.h>
+
+#define MAX 10
+#define INF 9999
+
+int main() {
+    int n, cost[MAX][MAX];
+    int visited[MAX] = {0};
+    int minCost = 0;
+    int edges = 0;
+
+    printf("Enter the number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter the cost adjacency matrix:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &cost[i][j]);
+
+            if (cost[i][j] == 0)
+                cost[i][j] = INF;
+        }
+    }
+
+    visited[0] = 1;
+
+    printf("\nEdges in the Minimum Spanning Tree:\n");
+
+    while (edges < n - 1) {
+        int min = INF;
+        int u = -1, v = -1;
+
+        for (int i = 0; i < n; i++) {
+            if (visited[i]) {
+                for (int j = 0; j < n; j++) {
+                    if (!visited[j] && cost[i][j] < min) {
+                        min = cost[i][j];
+                        u = i;
+                        v = j;
+                    }
+                }
+            }
+        }
+
+        if (u != -1 && v != -1) {
+            printf("%d - %d : %d\n", u, v, min);
+
+            minCost += min;
+            visited[v] = 1;
+            edges++;
+        }
+    }
+
+    printf("\nMinimum Cost = %d\n", minCost);
+
+    return 0;
+}
+______________________________
+10b)KRUSKALs
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Edge {
+    int u, v, weight;
+};
+
+int parent[100], rank_arr[100];
+
+int find(int x) {
+    if (parent[x] != x)
+        parent[x] = find(parent[x]);
+    return parent[x];
+}
+
+void unionSet(int x, int y) {
+    int px = find(x);
+    int py = find(y);
+
+    if (rank_arr[px] < rank_arr[py])
+        parent[px] = py;
+    else if (rank_arr[px] > rank_arr[py])
+        parent[py] = px;
+    else {
+        parent[py] = px;
+        rank_arr[px]++;
+    }
+}
+
+int compare(const void *a, const void *b) {
+    return ((struct Edge *)a)->weight - ((struct Edge *)b)->weight;
+}
+
+int main() {
+    int n, e;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter number of edges: ");
+    scanf("%d", &e);
+
+    struct Edge edges[e];
+
+    printf("Enter edges (u v weight):\n");
+    for (int i = 0; i < e; i++) {
+        scanf("%d %d %d", &edges[i].u, &edges[i].v, &edges[i].weight);
+    }
+
+    qsort(edges, e, sizeof(struct Edge), compare);
+
+    for (int i = 0; i < n; i++) {
+        parent[i] = i;
+        rank_arr[i] = 0;
+    }
+
+    struct Edge mst[n - 1];
+    int mstCount = 0;
+    int minCost = 0;
+
+    for (int i = 0; i < e && mstCount < n - 1; i++) {
+        int u = edges[i].u;
+        int v = edges[i].v;
+        int w = edges[i].weight;
+
+        if (find(u) != find(v)) {
+            mst[mstCount++] = edges[i];
+            unionSet(u, v);
+            minCost += w;
+        }
+    }
+
+    printf("\nMinimum Spanning Tree (Kruskal Algorithm)\n");
+    printf("Edge\tu-v\tWeight\n");
+
+    for (int i = 0; i < mstCount; i++) {
+        printf("%d\t%d-%d\t%d\n", i + 1, mst[i].u, mst[i].v, mst[i].weight);
+    }
+
+    printf("\nMinimum Cost (Total Weight): %d\n", minCost);
+
+    if (mstCount < n - 1)
+        printf("Warning: Graph is disconnected. MST not possible.\n");
+
+    return 0;
+}
+____________________________________________________________
+11)DIJKSTRAS 
+
+
+#include <stdio.h>
+
+#define MAX 100
+#define INF 9999
+
+int n;
+int dist[MAX];
+int visited[MAX];
+int graph[MAX][MAX];
+
+int minDistance() {
+    int min = INF, minIndex = -1;
+
+    for (int v = 1; v <= n; v++) {
+        if (!visited[v] && dist[v] <= min) {
+            min = dist[v];
+            minIndex = v;
+        }
+    }
+
+    return minIndex;
+}
+
+int main() {
+    int s;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter the weighted adjacency matrix (0 if no edge):\n");
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            scanf("%d", &graph[i][j]);
+        }
+    }
+
+    printf("Enter source vertex: ");
+    scanf("%d", &s);
+
+    for (int i = 1; i <= n; i++) {
+        dist[i] = INF;
+        visited[i] = 0;
+    }
+
+    dist[s] = 0;
+
+    for (int count = 0; count < n - 1; count++) {
+        int u = minDistance();
+
+        if (u == -1)
+            break;
+
+        visited[u] = 1;
+
+        for (int v = 1; v <= n; v++) {
+            if (!visited[v] && graph[u][v] != 0 &&
+                dist[u] != INF &&
+                dist[u] + graph[u][v] < dist[v]) {
+                dist[v] = dist[u] + graph[u][v];
+            }
+        }
+    }
+
+    printf("\n--- Dijkstra Shortest Path from Source Vertex %d ---\n", s);
+    printf("%-15s %-15s\n", "Vertex", "Distance");
+    printf("---------------------------------\n");
+
+    for (int i = 1; i <= n; i++) {
+        if (dist[i] == INF)
+            printf("%-15d %-15s\n", i, "Unreachable");
+        else
+            printf("%-15d %-15d\n", i, dist[i]);
+    }
+
+    return 0;
+}
+_________________________________________________
+12)N QUEENs
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int n;
+int x[100];
+int solutionCount = 0;
+
+int place(int k) {
+    for (int i = 1; i < k; i++) {
+        if ((x[i] == x[k]) || (abs(x[i] - x[k]) == abs(i - k)))
+            return 0;
+    }
+    return 1;
+}
+
+void printSolution() {
+    solutionCount++;
+
+    printf("\nSolution %d:\n", solutionCount);
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (x[i] == j)
+                printf("Q ");
+            else
+                printf(". ");
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    printf("Enter the number of queens N: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++)
+        x[i] = 0;
+
+    int k = 1;
+
+    while (k >= 1) {
+        x[k] = x[k] + 1;
+
+        while (x[k] <= n && !place(k))
+            x[k] = x[k] + 1;
+
+        if (x[k] <= n) {
+            if (k == n)
+                printSolution();
+            else {
+                k = k + 1;
+                x[k] = 0;
+            }
+        } else {
+            k = k - 1;
+        }
+    }
+
+    printf("\nTotal Solutions for %d Queens: %d\n", n, solutionCount);
+
+    if (solutionCount == 0)
+        printf("No solution exists for N = %d\n", n);
+
+    return 0;
+}
+______________________________________________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
